@@ -3,508 +3,689 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VeinPad · A $HYPE vein for every coin</title>
-  <meta name="description" content="The first launchpad with a $HYPE vein for every coin. Creator fees stake on Hyperliquid and pay holders daily." />
+  <meta name="theme-color" content="#f1fbf8" />
+  <title>VeinPad · The first launchpad with a $HYPE vein for every coin.</title>
+  <meta name="description" content="Trading fees will fill the vein with HYPE. The vein will stake it on Hyperliquid, and the new HYPE will go to the holders." />
   <meta property="og:title" content="VeinPad · A $HYPE vein for every coin" />
-  <meta property="og:description" content="Launch on Pump.fun, stake creator fees on Hyperliquid validators, and grow your coin's underground vein." />
   <meta property="og:image" content="/og.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #eefbf5;
-      --bg-mid: #dcf7ec;
-      --bg-deep: #bcefe0;
-      --forest: #0a3326;
-      --forest-2: #15523e;
-      --mint: #24c997;
-      --mint-bright: #5ce8b5;
-      --card: rgba(255, 255, 255, 0.78);
-      --border: rgba(10, 51, 38, 0.14);
-      --sans: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-      --body: 'Inter', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', monospace;
+      --field: #f1fbf8;
+      --pale: #c9f6ea;
+      --pale-dot: #a5e3d4;
+      --mint: #97fce4;
+      --ink: #04251e;
+      --soft: #4b776b;
+      --run: #04251e;
+      --run-on: #0f4a3f;
+      --panel: #fbfffe;
+      --hair: #8cc2b4;
+      --line: rgba(4, 37, 30, 0.15);
+      --block: #159a80;
+      --font: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: var(--body);
-      color: var(--forest);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
-      min-height: 100vh;
-      line-height: 1.55;
+      background: var(--field);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: clamp(17px, 1.15vw, 21px);
+      line-height: 1.48;
+      overflow-x: hidden;
     }
-    .wrap { width: min(1160px, 92vw); margin: 0 auto; }
+    .wrap { width: min(1240px, 92vw); margin: 0 auto; position: relative; z-index: 2; }
 
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(238, 251, 245, 0.86);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    /* Fixed Stage Canvas */
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Sticky Header */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(241, 251, 248, 0.88);
+      backdrop-filter: blur(8px);
     }
     .nav {
-      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
     .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none; color: var(--forest);
-      font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.036em;
+      line-height: 1;
     }
-    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; }
-    .nav-links a { color: var(--forest-2); text-decoration: none; opacity: 0.8; }
-    .nav-links a:hover { opacity: 1; color: var(--forest); }
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; gap: 26px; font-size: 16px; font-weight: 500; }
+    .nav-links a { color: var(--ink); text-decoration: none; }
+    .nav-links a:hover { color: var(--block); }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: var(--forest); color: #eefbf5;
-      border: 1px solid var(--forest); border-radius: 10px;
-      padding: 10px 18px; font-family: var(--sans); font-weight: 700; font-size: 14px;
-      text-decoration: none; cursor: pointer; transition: transform .12s, background .12s;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--ink); border-radius: 4px;
+      min-height: 44px; padding: 8px 18px;
+      font-family: var(--font); font-size: 16px; font-weight: 600;
+      color: var(--ink); background: transparent; text-decoration: none; cursor: pointer;
+      transition: background .12s, color .12s;
     }
-    .btn:hover { background: var(--forest-2); transform: translateY(-1px); }
-    .btn-outline { background: rgba(255,255,255,0.75); color: var(--forest); border-color: var(--border); }
-    .btn-outline:hover { background: #fff; }
+    .btn:hover { background: var(--ink); color: var(--mint); }
+    .btn.run {
+      background: var(--run); color: #fff; border-color: var(--run);
+      min-height: 60px; padding: 0 26px; font-size: 18px; font-weight: 700;
+    }
+    .btn.run:hover { background: var(--run-on); color: #fff; }
 
     /* Hero */
     .hero {
-      padding: 58px 0 64px;
-      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center;
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      padding: 40px 0 64px;
+      position: relative;
     }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(36, 201, 151, 0.16); border: 1px solid rgba(10, 51, 38, 0.16);
-      border-radius: 999px; padding: 5px 12px;
-      font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 18px;
+    .hero-col {
+      max-width: 602px;
+      position: relative;
+      z-index: 2;
     }
-    .pill i { width: 7px; height: 7px; border-radius: 50%; background: #14b885; display: inline-block; }
     h1 {
-      font-family: var(--sans); font-size: clamp(38px, 4.8vw, 58px);
-      line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 16px;
+      font-size: clamp(38px, min(4.55vw, 9.4vh), 76px);
+      font-weight: 700;
+      letter-spacing: -0.036em;
+      line-height: 1.02;
+      margin-bottom: 22px;
     }
-    .hero-sub { font-size: 17px; color: var(--forest-2); max-width: 500px; margin-bottom: 24px; }
-    .name-row {
-      display: flex; gap: 10px; max-width: 470px; margin-bottom: 12px;
+    .hero-lede {
+      font-size: 19px;
+      color: var(--ink);
+      opacity: 0.9;
+      max-width: 540px;
+      margin-bottom: 26px;
     }
-    .name-inp {
-      flex: 1; padding: 12px 14px; border: 1px solid rgba(10,51,38,0.22); border-radius: 10px;
-      background: #fff; color: var(--forest); font-family: var(--sans); font-weight: 600; font-size: 15px;
+    .input-lbl {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
-    .status-note {
-      font-family: var(--mono); font-size: 12px; color: var(--forest-2); opacity: 0.82; margin-bottom: 18px;
+    .open-form {
+      display: flex;
+      max-width: 540px;
+      margin-bottom: 10px;
     }
-    .ca-bar {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.75); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; font-family: var(--mono); font-size: 12px;
+    .open-form input {
+      flex: 1;
+      height: 60px;
+      background: var(--panel);
+      border: 1px solid var(--ink);
+      border-right: 0;
+      border-radius: 4px 0 0 4px;
+      padding: 0 18px;
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
     }
-    .ca-copy {
-      background: var(--forest); color: #eefbf5; border: none; border-radius: 6px;
-      padding: 4px 10px; font-family: var(--mono); font-size: 11px; font-weight: 700; cursor: pointer;
+    .open-form input::placeholder { color: var(--soft); font-size: 17px; }
+    .open-form .btn.run { border-radius: 0 4px 4px 0; }
+    .note-line { font-size: 15px; color: var(--soft); margin-bottom: 22px; }
+    button.ca {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(100%, 460px);
+      min-height: 54px;
+      padding: 10px 16px;
+      background: #fff;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
     }
-
-    /* Voxel Mine Stage */
-    .voxel-card {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 20px 44px rgba(10, 51, 38, 0.08);
-    }
-    .voxel-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--mono); font-size: 11px; color: var(--forest-2); margin-bottom: 10px;
-    }
-    #voxel-canvas {
-      width: 100%; height: auto; display: block; border-radius: 12px;
-      background: linear-gradient(180deg, #d7f7ea 0%, #8de2c6 42%, #0c2b21 42%, #071b15 100%);
-      border: 1px solid var(--border);
-    }
+    button.ca:hover { background: #dff6ef; }
+    .ca-tag { font-weight: 700; margin-right: 12px; }
+    .ca-copy { text-decoration: underline; font-weight: 600; flex-shrink: 0; }
 
     /* Sections */
-    section { padding: 64px 0; border-top: 1px solid var(--border); }
-    .eyebrow {
-      font-family: var(--mono); font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: .1em; color: #117a5a; margin-bottom: 8px;
-    }
+    .sec { padding: 96px 0; position: relative; z-index: 2; }
     h2 {
-      font-family: var(--sans); font-size: clamp(28px, 3.6vw, 40px);
-      letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 14px;
+      font-size: clamp(34px, min(4.1vw, 8.8vh), 68px);
+      font-weight: 700;
+      letter-spacing: -0.036em;
+      line-height: 1.02;
+      margin-bottom: 22px;
+      max-width: 720px;
     }
-    .steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 600px) 1fr;
+      gap: 48px;
+      align-items: center;
     }
-    .step-k { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #117a5a; margin-bottom: 8px; }
-    .card h3 { font-family: var(--sans); font-size: 20px; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: var(--forest-2); }
 
-    /* Live Reward Ticker */
-    .tick-box {
-      margin-top: 22px; display: inline-flex; align-items: center; gap: 14px;
-      background: var(--forest); color: #eefbf5; border-radius: 12px; padding: 12px 18px;
-      font-family: var(--mono); font-size: 13px;
-    }
-    .tick-box strong { color: var(--mint-bright); font-size: 16px; }
+    /* #how steps */
+    .how-list { display: grid; gap: 36px; max-width: 600px; }
+    .how-item h3 { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .how-item p { color: var(--soft); font-size: 18px; }
 
-    /* Depth Calculator */
-    .depth-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-top: 26px; align-items: start; }
-    .slider-row { margin-bottom: 16px; }
-    .slider-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    .slider-head span:last-child { font-family: var(--mono); color: #117a5a; }
-    input[type="range"] { width: 100%; accent-color: #0a3326; cursor: pointer; }
-    .out-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .metric {
-      background: rgba(255,255,255,0.88); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    /* #melt pale section */
+    .pale {
+      background: var(--pale);
+      background-image: conic-gradient(at 4px 4px, transparent 75%, var(--pale-dot) 0);
+      background-size: 24px 24px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
     }
-    .metric-k { font-family: var(--mono); font-size: 11px; color: var(--forest-2); margin-bottom: 6px; }
-    .metric-v { font-family: var(--sans); font-size: 24px; font-weight: 700; color: var(--forest); }
 
-    /* Validators */
-    .val-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
-    .val-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    /* #depth segmented sliders */
+    .calc-wrap { width: min(100%, 600px); }
+    .s-row { margin-bottom: 20px; }
+    .s-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .s-lbl { font-size: 17px; font-weight: 500; }
+    .s-val { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    input.seg-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input.seg-range::-webkit-slider-runnable-track {
+      height: 16px;
+      background:
+        repeating-linear-gradient(90deg, var(--block) 0 14px, transparent 14px 16px) 0 0 / var(--v, 50%) 100% no-repeat,
+        linear-gradient(var(--field), var(--field)) 0 0 / var(--v, 50%) 100% no-repeat,
+        conic-gradient(at 4px 4px, transparent 75%, var(--hair) 0) 5px 6px / 16px 16px repeat-x;
+    }
+    input.seg-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 32px;
+      border-radius: 2px;
+      background: var(--ink);
+      margin-top: -8px;
+      border: 0;
+    }
+    dl.metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 24px;
+      border-top: 1px solid var(--hair);
+      margin-top: 18px;
+    }
+    dl.metrics > div { padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
+    dl.metrics dt { font-size: 16px; color: var(--soft); }
+    dl.metrics dd { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+
+    /* #validators mint section */
+    .mint {
+      background: var(--mint);
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    .val-grid {
+      --u: min(6px, 0.28vw);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(32px, 4.4vw, 88px);
+      margin-top: 28px;
+    }
     .val-row {
-      background: rgba(255,255,255,0.78); border: 1px solid var(--border); border-radius: 10px;
-      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      font-size: 13px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) calc(45 * var(--u)) 4.4em 3.6em;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 6px 8px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 600;
+      background: transparent;
+      border-left: 0; border-right: 0; border-bottom: 0;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
     }
-    .val-bar-wrap { width: 90px; height: 7px; background: rgba(10,51,38,0.1); border-radius: 999px; overflow: hidden; }
-    .val-bar { height: 100%; background: #14b885; }
-
-    /* Stack & CTA */
-    .stack-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
-    .cta-banner {
-      background: var(--forest); color: #eefbf5; border-radius: 20px; padding: 40px 32px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    .val-row[aria-pressed="true"] { background: var(--ink); color: var(--mint); }
+    .val-bar {
+      height: 8px;
+      width: calc(var(--n) * var(--u));
+      max-width: 100%;
+      background: repeating-linear-gradient(90deg, var(--run-on) 0 calc(var(--u) - 1px), transparent 0 var(--u));
     }
-    .cta-banner h2 { color: #eefbf5; margin-bottom: 6px; }
+    .val-row[aria-pressed="true"] .val-bar {
+      background: repeating-linear-gradient(90deg, var(--mint) 0 calc(var(--u) - 1px), transparent 0 var(--u));
+    }
 
-    footer { padding: 34px 0 48px; border-top: 1px solid var(--border); font-size: 12px; color: var(--forest-2); }
+    /* Stack & End */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      border-top: 1px solid var(--hair);
+      padding-top: 24px;
+      margin-top: 26px;
+    }
+    .stack-grid h3 { font-size: 20px; margin-bottom: 6px; }
+    .stack-grid p { font-size: 15px; color: var(--soft); }
 
-    @media (max-width: 880px) {
-      .hero, .steps-3, .depth-grid, .val-grid, .stack-row { grid-template-columns: 1fr; }
+    footer {
+      padding: 36px 0 56px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--soft);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 920px) {
       .nav-links { display: none; }
+      .split-2, .val-grid, .stack-grid { grid-template-columns: 1fr; }
+      #stage { opacity: 0.25; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <canvas id="stage"></canvas>
+
+  <header class="top">
     <div class="wrap nav">
       <a href="/" class="brand">
         <svg width="28" height="28" viewBox="0 0 64 64">
-          <rect width="64" height="64" rx="14" fill="#0a3326"/>
-          <polygon points="32,12 52,23 32,34 12,23" fill="#5ce8b5"/>
-          <polygon points="12,23 32,34 32,54 12,43" fill="#23b385"/>
-          <polygon points="52,23 32,34 32,54 52,43" fill="#117a5a"/>
+          <polygon points="32,8 56,22 32,36 8,22" fill="#5ce8b5"/>
+          <polygon points="8,22 32,36 32,56 8,42" fill="#23b385"/>
+          <polygon points="56,22 32,36 32,56 56,42" fill="#04251e"/>
         </svg>
         <span>VeinPad</span>
       </a>
-      <nav class="nav-links">
-        <a href="#how">How it works</a>
-        <a href="#depth">Depth</a>
-        <a href="#validators">Validators</a>
-      </nav>
-      <a href="/launch" class="btn">Launch a coin</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#how">How it works</a>
+          <a href="#depth">Depth</a>
+          <a href="#validators">Validators</a>
+        </nav>
+        <a href="/launch" class="btn">Launch a coin</a>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero" style="border-top:none;">
-      <div>
-        <div class="pill"><i></i> SOLANA + HYPERLIQUID</div>
-        <h1>The first launchpad with a $HYPE vein for every coin.</h1>
-        <p class="hero-sub">
-          Every coin launched on VeinPad routes its creator fees into permanent Hyperliquid validator stake, growing an underground vein that pays holders daily.
-        </p>
-        <div class="name-row">
-          <input class="name-inp" id="coin-seed" value="Emerald" placeholder="Type a name to see its vein" maxlength="24" />
-          <a href="/launch" class="btn" id="launch-seed-btn">Launch this coin</a>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-col">
+          <h1>The first launchpad with a $HYPE vein for every coin.</h1>
+          <p class="hero-lede">
+            Trading fees will fill the vein with HYPE. The vein will stake it on Hyperliquid, and the new HYPE will go to the holders.
+          </p>
+          <label class="input-lbl" for="coin-name">Type a name to see its vein</label>
+          <form class="open-form" id="open-form" action="/launch" method="get">
+            <input id="coin-name" name="name" placeholder="Name of your coin" maxlength="24" />
+            <button type="submit" class="btn run">Launch this coin</button>
+          </form>
+          <p class="note-line">Launching on pump.fun is live. The veins are still being built.</p>
+          <button type="button" class="ca" id="ca-btn">
+            <div><span class="ca-tag">CA</span><span id="ca-val">Launching soon on pump.fun</span></div>
+            <span class="ca-copy" id="ca-copy">Copy</span>
+          </button>
         </div>
-        <div class="status-note">Launching on pump.fun is live. The veins are still being built.</div>
-        <div class="ca-bar">
-          <span>CA:</span>
-          <span id="ca-text">Launching soon on pump.fun</span>
-          <button class="ca-copy" id="copy-ca">Copy</button>
-        </div>
-      </div>
-
-      <div class="voxel-card">
-        <div class="voxel-top">
-          <span id="vein-label">VEIN SEED: EMERALD</span>
-          <span id="vein-depth">DEPTH: Y -76</span>
-        </div>
-        <canvas id="voxel-canvas" width="520" height="390"></canvas>
       </div>
     </section>
 
-    <section id="how">
-      <div class="eyebrow">How it works</div>
-      <h2>Creator fees go into the ground. Yield comes out every day.</h2>
-      <div class="steps-3">
-        <div class="card">
-          <div class="step-k">01 · CREATOR FEES IN $HYPE</div>
-          <h3>Every trade deepens the vein</h3>
-          <p>Coins launched through VeinPad direct 0.3% to 1.0% creator fees into the coin's dedicated $HYPE reserve.</p>
-        </div>
-        <div class="card">
-          <div class="step-k">02 · PERMANENT VALIDATOR STAKE</div>
-          <h3>Locked on Hyperliquid</h3>
-          <p>Reserves are delegated across active Hyperliquid validators so principal stays underground earning consensus emissions.</p>
-        </div>
-        <div class="card">
-          <div class="step-k">03 · MINUTE-BY-MINUTE ACCRUAL</div>
-          <h3>Paid to holders daily</h3>
-          <p>Staking rewards accrue continuously and stream back to token holders once the veins open.</p>
-        </div>
-      </div>
-      <div class="tick-box">
-        <span>SIMULATED VEIN ACCRUAL</span>
-        <strong id="accrual-val">14.284910 $HYPE</strong>
-      </div>
-    </section>
-
-    <section id="depth">
-      <div class="eyebrow">Depth</div>
-      <h2>No two coins have the same vein.</h2>
-      <div class="depth-grid">
-        <div class="card">
-          <div class="slider-row">
-            <div class="slider-head"><span>Trading volume per day</span><span id="v-vol">$250,000</span></div>
-            <input type="range" id="s-vol" min="10000" max="2000000" step="10000" value="250000" />
+    <section class="sec" id="how">
+      <div class="wrap">
+        <h2>Every trade will pay the vein in $HYPE.</h2>
+        <div class="how-list">
+          <div class="how-item">
+            <h3>1. Creator fees go into the ground</h3>
+            <p>Each coin launched on VeinPad routes 0.3% to 1.0% of trading volume into its dedicated underground $HYPE reserve.</p>
           </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>Creator fee</span><span id="v-fee">0.50%</span></div>
-            <input type="range" id="s-fee" min="0.3" max="1.0" step="0.05" value="0.5" />
+          <div class="how-item">
+            <h3>2. The $HYPE will be staked permanently</h3>
+            <p>Principal is delegated to Hyperliquid validators and stays underground so the vein only grows deeper over time.</p>
           </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>Share that goes into the ground</span><span id="v-share">80%</span></div>
-            <input type="range" id="s-share" min="20" max="100" step="5" value="80" />
-          </div>
-          <div class="slider-row" style="margin-bottom:0;">
-            <div class="slider-head"><span>Days since launch</span><span id="v-days">30 days</span></div>
-            <input type="range" id="s-days" min="1" max="180" step="1" value="30" />
-          </div>
-        </div>
-
-        <div class="out-grid">
-          <div class="metric">
-            <div class="metric-k">HYPE IN THE GROUND</div>
-            <div class="metric-v" id="out-ground">1,500 HYPE</div>
-          </div>
-          <div class="metric">
-            <div class="metric-k">LEVEL OF THE VEIN</div>
-            <div class="metric-v" id="out-level">Y -78</div>
-          </div>
-          <div class="metric">
-            <div class="metric-k">HYPE TO HOLDERS / DAY</div>
-            <div class="metric-v" id="out-holders">10.0 HYPE</div>
-          </div>
-          <div class="metric">
-            <div class="metric-k">NEW HYPE FROM STAKE / DAY</div>
-            <div class="metric-v" id="out-stake">0.09 HYPE</div>
+          <div class="how-item">
+            <h3>3. Staking yield accrues every minute</h3>
+            <p>Holders share the daily $HYPE emissions once the veins open. Simulated accrual: <strong id="tick-val">14.284910 $HYPE</strong></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="validators">
-      <div class="val-head">
+    <section class="sec pale">
+      <div class="wrap split-2">
         <div>
-          <div class="eyebrow">Validators</div>
-          <h2>Live Hyperliquid validator set</h2>
+          <h2>The stake earns new $HYPE every minute.</h2>
+          <p style="color:var(--soft);font-size:19px;">No two coins have the same vein. Depth and ore density grow with every trade and validator epoch.</p>
         </div>
-        <div style="font-family:var(--mono);font-size:12px;" id="val-status">Fetching api.hyperliquid.xyz...</div>
-      </div>
-      <div class="val-grid" id="val-grid"></div>
-    </section>
-
-    <section>
-      <div class="eyebrow">Stack</div>
-      <h2>What VeinPad runs on.</h2>
-      <div class="stack-row">
-        <div class="card"><h3>Hyperliquid</h3><p>Validator staking consensus layer for $HYPE emissions.</p></div>
-        <div class="card"><h3>pump.fun</h3><p>Solana bonding curve deployment for every coin launch.</p></div>
-        <div class="card"><h3>Solana</h3><p>Fast, low-fee execution for coin trading and holder tracking.</p></div>
-        <div class="card"><h3>Wormhole</h3><p>Cross-chain messaging layer connecting Solana and Hyperliquid.</p></div>
+        <div style="display:flex;justify-content:center;">
+          <canvas id="cube-canvas" width="420" height="420" style="max-width:100%;height:auto;"></canvas>
+        </div>
       </div>
     </section>
 
-    <section style="border-top:none;padding-top:16px;">
-      <div class="cta-banner">
+    <section class="sec" id="depth">
+      <div class="wrap split-2">
+        <div class="calc-wrap">
+          <h2>Every time the stake doubles, the vein will go deeper.</h2>
+          <div class="s-row">
+            <div class="s-head"><span class="s-lbl">Trading volume per day</span><span class="s-val" id="v-vol">$250,000</span></div>
+            <input class="seg-range" type="range" id="s-vol" min="10000" max="2000000" step="10000" value="250000" />
+          </div>
+          <div class="s-row">
+            <div class="s-head"><span class="s-lbl">Creator fee</span><span class="s-val" id="v-fee">1.00%</span></div>
+            <input class="seg-range" type="range" id="s-fee" min="0.3" max="1.0" step="0.05" value="1.0" />
+          </div>
+          <div class="s-row">
+            <div class="s-head"><span class="s-lbl">Share that goes into the ground</span><span class="s-val" id="v-share">50%</span></div>
+            <input class="seg-range" type="range" id="s-share" min="20" max="100" step="5" value="50" />
+          </div>
+          <div class="s-row">
+            <div class="s-head"><span class="s-lbl">Days since launch</span><span class="s-val" id="v-days">90</span></div>
+            <input class="seg-range" type="range" id="s-days" min="1" max="180" step="1" value="90" />
+          </div>
+
+          <dl class="metrics">
+            <div><dt>HYPE in the ground</dt><dd id="out-ground">1,705 HYPE</dd></div>
+            <div><dt>Level of the vein</dt><dd id="out-level">Y -22</dd></div>
+            <div><dt>HYPE to the holders per day</dt><dd id="out-holders">19.05 HYPE</dd></div>
+            <div><dt>New HYPE from the stake per day</dt><dd id="out-stake">0.102 HYPE</dd></div>
+          </dl>
+        </div>
         <div>
-          <h2>Holders will get paid in $HYPE every day.</h2>
-          <p style="opacity:.82;font-size:15px;">Generate your coin's procedural voxel vein and deploy straight on Pump.fun.</p>
+          <canvas id="shaft-canvas" width="480" height="580" style="width:100%;height:auto;display:block;"></canvas>
         </div>
-        <a href="/launch" class="btn" style="background:var(--mint-bright);color:var(--forest);border-color:var(--mint-bright);">Launch a coin →</a>
+      </div>
+    </section>
+
+    <section class="sec mint" id="validators">
+      <div class="wrap">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+          <h2>Live Hyperliquid validators.</h2>
+          <div style="font-size:15px;font-weight:600;" id="val-status">Fetching api.hyperliquid.xyz...</div>
+        </div>
+        <div class="val-grid" id="val-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <h2>What VeinPad runs on.</h2>
+        <div class="stack-grid">
+          <div><h3>Hyperliquid</h3><p>Validator staking consensus for $HYPE yield.</p></div>
+          <div><h3>pump.fun</h3><p>Bonding curve launch for every Solana coin.</p></div>
+          <div><h3>Solana</h3><p>Fast token trading and holder balance checks.</p></div>
+          <div><h3>Wormhole</h3><p>Cross-chain bridge layer between Solana and Hyperliquid.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:20px;">
+      <div class="wrap">
+        <h2>Holders will get paid in $HYPE every day.</h2>
+        <p style="color:var(--soft);margin-bottom:24px;max-width:560px;">Generate your coin's procedural voxel vein and deploy straight on pump.fun.</p>
+        <a href="/launch" class="btn run" style="min-height:64px;font-size:20px;">Launch a coin</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;">
       <div>VeinPad · veinpad.live · X: @VeinPad</div>
-      <div>Not affiliated with Hyperliquid, pump.fun, or Wormhole. Launching on pump.fun is live; veins are still being built.</div>
+      <div>Not affiliated with Hyperliquid, pump.fun, or Wormhole. Launching on pump.fun is live; the veins are still being built.</div>
     </div>
   </footer>
 
   <script>
-    // Procedural Isometric Voxel Mine Renderer
-    const vc = document.getElementById('voxel-canvas');
-    const vctx = vc.getContext('2d');
-    const seedInput = document.getElementById('coin-seed');
-    const launchBtn = document.getElementById('launch-seed-btn');
+    // Full-bleed Stage Canvas: dotted ground + right-side isometric stepped voxel crater + oval rail + minecarts!
+    const stage = document.getElementById('stage');
+    const sctx = stage.getContext('2d');
+    const coinInput = document.getElementById('coin-name');
 
-    function hashSeed(str) {
+    function hashStr(s) {
       let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
       return h >>> 0;
     }
 
-    function drawIsoBlock(ctx, cx, cy, s, topCol, leftCol, rightCol) {
-      const h = s * 0.5;
+    function isoCube(ctx, x, y, s, hScale, top, left, right) {
+      const rx = s, ry = s * 0.52, hh = s * hScale;
       ctx.beginPath();
-      ctx.moveTo(cx, cy - h);
-      ctx.lineTo(cx + s, cy);
-      ctx.lineTo(cx, cy + h);
-      ctx.lineTo(cx - s, cy);
-      ctx.closePath();
-      ctx.fillStyle = topCol; ctx.fill();
-
+      ctx.moveTo(x, y - ry); ctx.lineTo(x + rx, y); ctx.lineTo(x, y + ry); ctx.lineTo(x - rx, y);
+      ctx.closePath(); ctx.fillStyle = top; ctx.fill();
       ctx.beginPath();
-      ctx.moveTo(cx - s, cy);
-      ctx.lineTo(cx, cy + h);
-      ctx.lineTo(cx, cy + h + s * 0.85);
-      ctx.lineTo(cx - s, cy + s * 0.85);
-      ctx.closePath();
-      ctx.fillStyle = leftCol; ctx.fill();
-
+      ctx.moveTo(x - rx, y); ctx.lineTo(x, y + ry); ctx.lineTo(x, y + ry + hh); ctx.lineTo(x - rx, y + hh);
+      ctx.closePath(); ctx.fillStyle = left; ctx.fill();
       ctx.beginPath();
-      ctx.moveTo(cx + s, cy);
-      ctx.lineTo(cx, cy + h);
-      ctx.lineTo(cx, cy + h + s * 0.85);
-      ctx.lineTo(cx + s, cy + s * 0.85);
-      ctx.closePath();
-      ctx.fillStyle = rightCol; ctx.fill();
+      ctx.moveTo(x + rx, y); ctx.lineTo(x, y + ry); ctx.lineTo(x, y + ry + hh); ctx.lineTo(x + rx, y + hh);
+      ctx.closePath(); ctx.fillStyle = right; ctx.fill();
     }
 
-    let frame = 0;
-    function renderVoxelMine() {
-      frame += 0.04;
-      const name = (seedInput.value || 'VEIN').trim();
-      const seed = hashSeed(name);
-      const depth = -64 - (seed % 32);
-      document.getElementById('vein-label').textContent = 'VEIN SEED: ' + name.toUpperCase();
-      document.getElementById('vein-depth').textContent = 'DEPTH: Y ' + depth;
-      launchBtn.href = '/launch?name=' + encodeURIComponent(name);
+    function resizeStage() {
+      stage.width = window.innerWidth;
+      stage.height = window.innerHeight;
+    }
+    resizeStage();
+    window.addEventListener('resize', resizeStage);
 
-      vctx.clearRect(0, 0, 520, 390);
+    // 7x7 pixelated coin emblem inside pit floor
+    const EMBLEM = [
+      [0,0,0,0,0,0,0],
+      [0,1,0,0,0,1,0],
+      [0,1,0,1,0,1,0],
+      [0,0,0,1,0,0,0],
+      [0,1,0,1,0,1,0],
+      [0,0,1,1,1,0,0],
+      [0,0,0,0,0,0,0]
+    ];
 
-      // Sky + Underground split
-      const sky = vctx.createLinearGradient(0, 0, 0, 170);
-      sky.addColorStop(0, '#e3faf0'); sky.addColorStop(1, '#a9ebd1');
-      vctx.fillStyle = sky; vctx.fillRect(0, 0, 520, 170);
+    let animT = 0;
+    function drawStage() {
+      animT += 0.016;
+      const w = stage.width, h = stage.height;
+      sctx.clearRect(0, 0, w, h);
 
-      const ug = vctx.createLinearGradient(0, 170, 0, 390);
-      ug.addColorStop(0, '#0f3629'); ug.addColorStop(1, '#061812');
-      vctx.fillStyle = ug; vctx.fillRect(0, 170, 520, 220);
-
-      // Isometric terrain & shaft
-      const ox = 260, oy = 138, size = 18;
-      for (let gx = -3; gx <= 3; gx++) {
-        for (let gy = -3; gy <= 3; gy++) {
-          const sx = ox + (gx - gy) * size;
-          const sy = oy + (gx + gy) * (size * 0.5);
-          const isShaft = Math.abs(gx) <= 1 && Math.abs(gy) <= 1;
-          if (!isShaft) {
-            drawIsoBlock(vctx, sx, sy, size, '#5ce8b5', '#23b385', '#137c5c');
-          }
+      // Subtle isometric dot matrix across field
+      sctx.fillStyle = '#b9e6da';
+      for (let y = 14; y < h; y += 22) {
+        const shift = (Math.floor(y / 22) % 2) * 11;
+        for (let x = 14 + shift; x < w; x += 22) {
+          sctx.fillRect(x, y, 4, 4);
         }
       }
 
-      // Underground ore vein blocks seeded by coin name
-      const hues = [
-        ['#5ce8b5', '#24c997', '#10825f'],
-        ['#7cf5ff', '#2bc7d9', '#137f8c'],
-        ['#ffe169', '#e5b82e', '#9c7814']
-      ];
-      const pal = hues[seed % hues.length];
-      for (let i = 0; i < 14; i++) {
-        const bx = 130 + (((seed >> (i % 16)) + i * 53) % 260);
-        const by = 205 + (((seed >> ((i + 5) % 16)) + i * 37) % 145);
-        const bob = Math.sin(frame + i) * 3;
-        drawIsoBlock(vctx, bx, by + bob, 13, pal[0], pal[1], pal[2]);
+      // Only show the right-side hero crater prominently near top scroll
+      const scrollFade = Math.max(0, 1 - window.scrollY / 620);
+      if (scrollFade > 0.02 && w > 760) {
+        sctx.save();
+        sctx.globalAlpha = scrollFade;
+        const cx = w * 0.74;
+        const cy = h * 0.49;
+        const seed = hashStr((coinInput.value || 'VeinPad').trim());
+        const unit = Math.min(w, h) * 0.022;
+
+        // Outer oval rail track
+        const rx = unit * 15.2, ry = unit * 9.8;
+        sctx.strokeStyle = '#0f4a3f';
+        sctx.lineWidth = 2;
+        sctx.beginPath(); sctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); sctx.stroke();
+        sctx.beginPath(); sctx.ellipse(cx, cy, rx - 8, ry - 5, 0, 0, Math.PI * 2); sctx.stroke();
+
+        // Rail sleepers
+        for (let i = 0; i < 64; i++) {
+          const a = (i / 64) * Math.PI * 2;
+          const x1 = cx + Math.cos(a) * (rx - 10), y1 = cy + Math.sin(a) * (ry - 6);
+          const x2 = cx + Math.cos(a) * (rx + 2), y2 = cy + Math.sin(a) * (ry + 2);
+          sctx.beginPath(); sctx.moveTo(x1, y1); sctx.lineTo(x2, y2); sctx.stroke();
+        }
+
+        // Stepped pit rim + glowing cyan pool + dark pixel emblem
+        for (let gx = -5; gx <= 5; gx++) {
+          for (let gy = -5; gy <= 5; gy++) {
+            const dist = Math.hypot(gx, gy);
+            if (dist > 5.4) continue;
+            const px = cx + (gx - gy) * unit * 1.05;
+            const py = cy + (gx + gy) * unit * 0.54;
+            if (dist > 3.7) {
+              // Stepped crater walls
+              isoCube(sctx, px, py - unit * 0.4, unit, 0.9, '#b9e6da', '#50d2c1', '#159a80');
+            } else {
+              // Pool floor + emblem
+              const ex = gx + 3, ey = gy + 3;
+              const isMark = (ex >= 0 && ex < 7 && ey >= 0 && ey < 7 && (EMBLEM[ey][ex] === 1 || ((seed >> (ex + ey)) & 1) && dist > 2.8));
+              if (isMark) {
+                isoCube(sctx, px, py + unit * 0.45, unit, 0.6, '#0f4a3f', '#04251e', '#03211c');
+              } else {
+                isoCube(sctx, px, py + unit * 0.6, unit, 0.45, '#97fce4', '#50d2c1', '#2f8a76');
+              }
+            }
+          }
+        }
+
+        // 3 animated minecarts riding the oval track
+        for (let m = 0; m < 3; m++) {
+          const a = animT * 0.42 + (m * Math.PI * 2) / 3;
+          const mx = cx + Math.cos(a) * (rx - 4);
+          const my = cy + Math.sin(a) * (ry - 2);
+          isoCube(sctx, mx, my, unit * 0.68, 0.85, '#159a80', '#04251e', '#020a08');
+          isoCube(sctx, mx, my - unit * 0.45, unit * 0.46, 0.65, '#97fce4', '#50d2c1', '#2f8a76');
+        }
+        sctx.restore();
       }
-
-      // Surface rail & minecart
-      vctx.fillStyle = '#0a3326';
-      vctx.fillRect(85, 162, 350, 6);
-      const cartX = 240 + Math.sin(frame * 0.6) * 85;
-      drawIsoBlock(vctx, cartX, 146, 14, '#708d81', '#354f52', '#1d3538');
-      drawIsoBlock(vctx, cartX, 136, 10, pal[0], pal[1], pal[2]);
-
-      requestAnimationFrame(renderVoxelMine);
+      requestAnimationFrame(drawStage);
     }
-    requestAnimationFrame(renderVoxelMine);
+    requestAnimationFrame(drawStage);
 
-    // Accrual ticker
-    let accrual = 14.284910;
-    setInterval(() => {
-      accrual += 0.000143;
-      document.getElementById('accrual-val').textContent = accrual.toFixed(6) + ' $HYPE';
-    }, 650);
+    // #melt rotating voxel cube
+    const cc = document.getElementById('cube-canvas').getContext('2d');
+    let ct = 0;
+    function drawPaleCube() {
+      ct += 0.025;
+      cc.clearRect(0, 0, 420, 420);
+      const bob = Math.sin(ct * 1.6) * 10;
+      isoCube(cc, 210, 175 + bob, 96, 1.0, '#97fce4', '#50d2c1', '#159a80');
+      isoCube(cc, 210, 145 + bob * 1.3, 46, 0.9, '#f1fbf8', '#97fce4', '#2f8a76');
+      requestAnimationFrame(drawPaleCube);
+    }
+    requestAnimationFrame(drawPaleCube);
 
-    // Depth calculator
+    // #depth vertical voxel shaft cross-section matching step_19_shot_1.png
+    const sc = document.getElementById('shaft-canvas').getContext('2d');
+    function drawShaft(depthLevel) {
+      sc.clearRect(0, 0, 480, 580);
+      for (let row = 0; row < 12; row++) {
+        for (let col = 0; col < 7; col++) {
+          const isShaft = (col >= 2 && col <= 4);
+          const x = 110 + col * 42 + (row % 2) * 4;
+          const y = 40 + row * 42;
+          if (isShaft) {
+            isoCube(sc, x, y, 22, 0.9, '#97fce4', '#50d2c1', '#159a80');
+          } else {
+            isoCube(sc, x, y, 22, 0.9, '#b9e6da', '#4b776b', '#04251e');
+          }
+        }
+      }
+    }
+
+    // Segmented sliders + metrics
     function updateCalc() {
       const vol = Number(document.getElementById('s-vol').value);
       const fee = Number(document.getElementById('s-fee').value);
       const share = Number(document.getElementById('s-share').value);
       const days = Number(document.getElementById('s-days').value);
+
+      const sets = [
+        ['s-vol', 10000, 2000000, vol],
+        ['s-fee', 0.3, 1.0, fee],
+        ['s-share', 20, 100, share],
+        ['s-days', 1, 180, days]
+      ];
+      sets.forEach(([id, mn, mx, v]) => {
+        const pct = ((v - mn) / (mx - mn)) * 100;
+        document.getElementById(id).style.setProperty('--v', pct.toFixed(2) + '%');
+      });
+
       document.getElementById('v-vol').textContent = '$' + vol.toLocaleString();
       document.getElementById('v-fee').textContent = fee.toFixed(2) + '%';
       document.getElementById('v-share').textContent = share + '%';
-      document.getElementById('v-days').textContent = days + ' days';
+      document.getElementById('v-days').textContent = String(days);
 
       const hypePrice = 20;
-      const dailyFeesHype = (vol * (fee / 100)) / hypePrice;
-      const groundHype = dailyFeesHype * (share / 100) * days;
-      const holdersDay = dailyFeesHype * ((100 - share) / 100);
-      const stakeDay = (groundHype * 0.022) / 365;
-      const yLevel = Math.max(-96, Math.round(-60 - Math.min(36, Math.log10(groundHype + 10) * 9)));
+      const dailyHype = (vol * (fee / 100)) / hypePrice;
+      const ground = dailyHype * (share / 100) * days;
+      const holders = dailyHype * ((100 - share) / 100);
+      const stake = (ground * 0.022) / 365;
+      const yLvl = -Math.max(8, Math.round(Math.log2(ground + 2) * 2.1));
 
-      document.getElementById('out-ground').textContent = Math.round(groundHype).toLocaleString() + ' HYPE';
-      document.getElementById('out-level').textContent = 'Y ' + yLevel;
-      document.getElementById('out-holders').textContent = holdersDay.toFixed(1) + ' HYPE';
-      document.getElementById('out-stake').textContent = stakeDay.toFixed(2) + ' HYPE';
+      document.getElementById('out-ground').textContent = Math.round(ground).toLocaleString() + ' HYPE';
+      document.getElementById('out-level').textContent = 'Y ' + yLvl;
+      document.getElementById('out-holders').textContent = holders.toFixed(2) + ' HYPE';
+      document.getElementById('out-stake').textContent = stake.toFixed(3) + ' HYPE';
+      drawShaft(yLvl);
     }
-    ['s-vol','s-fee','s-share','s-days'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+    ['s-vol', 's-fee', 's-share', 's-days'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
     updateCalc();
 
-    // Live Hyperliquid Validators (with clean fallback if offline)
+    // Live ticker
+    let acc = 14.284910;
+    setInterval(() => {
+      acc += 0.000143;
+      document.getElementById('tick-val').textContent = acc.toFixed(6) + ' $HYPE';
+    }, 650);
+
+    // Validators
     const fallbackVals = [
-      { name: 'HyperFoundation 1', stake: 64200000, comm: '0.00%' },
-      { name: 'Nansen x HypurrCollective', stake: 41500000, comm: '4.00%' },
-      { name: 'Chorus One', stake: 38100000, comm: '5.00%' },
-      { name: 'P2P.org', stake: 32900000, comm: '3.50%' },
-      { name: 'ValiDAO', stake: 27400000, comm: '2.00%' },
-      { name: 'Figment', stake: 24800000, comm: '5.00%' }
+      { name: 'HyperFoundation 1', stake: 64.2, comm: '0.00%' },
+      { name: 'Nansen x HypurrCollective', stake: 41.5, comm: '4.00%' },
+      { name: 'Chorus One', stake: 38.1, comm: '5.00%' },
+      { name: 'P2P.org', stake: 32.9, comm: '3.50%' },
+      { name: 'ValiDAO', stake: 27.4, comm: '2.00%' },
+      { name: 'Figment', stake: 24.8, comm: '5.00%' },
+      { name: 'Bware Labs', stake: 21.1, comm: '4.00%' },
+      { name: 'Imperator.co', stake: 18.6, comm: '3.00%' }
     ];
     function renderVals(list, label) {
       document.getElementById('val-status').textContent = label;
-      const maxS = Math.max(...list.map(v => v.stake), 1);
-      document.getElementById('val-grid').innerHTML = list.slice(0, 12).map(v => `
-        <div class="val-row">
-          <div><strong>${v.name}</strong><div style="font-family:var(--mono);font-size:11px;opacity:.75;">Fee ${v.comm}</div></div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="val-bar-wrap"><div class="val-bar" style="width:${Math.round((v.stake/maxS)*100)}%"></div></div>
-            <span style="font-family:var(--mono);font-size:12px;">${(v.stake/1e6).toFixed(1)}M</span>
-          </div>
-        </div>
+      const grid = document.getElementById('val-grid');
+      grid.innerHTML = list.slice(0, 14).map((v, idx) => `
+        <button class="val-row" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+          <span>${v.name}</span>
+          <span class="val-bar" style="--n:${Math.max(4, Math.round(v.stake * 0.7))}"></span>
+          <span>${v.stake.toFixed(1)}M</span>
+          <span>${v.comm}</span>
+        </button>
       `).join('');
+      grid.querySelectorAll('.val-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          grid.querySelectorAll('.val-row').forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
     }
     fetch('https://api.hyperliquid.xyz/info', {
       method: 'POST',
@@ -515,21 +696,22 @@
       .then(data => {
         if (Array.isArray(data) && data.length) {
           const parsed = data.filter(v => v.isActive).map(v => ({
-            name: v.name || v.validator.slice(0, 10),
-            stake: Number(v.stake || 0) / 1e8,
+            name: v.name || v.validator.slice(0, 12),
+            stake: Number(v.stake || 0) / 1e14,
             comm: (Number(v.commission || 0) * 100).toFixed(2) + '%'
           })).sort((a, b) => b.stake - a.stake);
-          renderVals(parsed, `LIVE · ${parsed.length} active validators`);
+          renderVals(parsed, `${parsed.length} active validators`);
         } else {
           renderVals(fallbackVals, 'Snapshot validator set');
         }
       })
       .catch(() => renderVals(fallbackVals, 'Snapshot validator set'));
 
-    document.getElementById('copy-ca').addEventListener('click', (e) => {
-      navigator.clipboard?.writeText('Launching soon on pump.fun').catch(() => {});
-      e.target.textContent = 'Copied';
-      setTimeout(() => { e.target.textContent = 'Copy'; }, 1200);
+    document.getElementById('ca-btn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(document.getElementById('ca-val').textContent).catch(() => {});
+      const cp = document.getElementById('ca-copy');
+      cp.textContent = 'Copied';
+      setTimeout(() => { cp.textContent = 'Copy'; }, 1200);
     });
   </script>
 </body>
